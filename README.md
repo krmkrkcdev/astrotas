@@ -28,9 +28,9 @@ içeren modern e-ticaret arayüzü.
 ```bash
 docker compose up --build
 ```
-Tarayıcıda aç: **http://localhost:8082**
+Tarayıcıda aç: **http://localhost:8083**
 
-> Nginx Proxy Manager arkasında yayınlanır: subdomain → `http://SUNUCU_IP:8082`
+> Nginx Proxy Manager arkasında yayınlanır: subdomain → `http://SUNUCU_IP:8083`
 
 Durdurmak için: `docker compose down`
 
