@@ -26,11 +26,14 @@ içeren modern e-ticaret arayüzü.
 
 ## 🚀 Docker ile Çalıştırma (müşteri sunumu)
 ```bash
-docker compose up --build
+docker compose up --build -d
 ```
-Tarayıcıda aç: **http://localhost:8083**
 
-> Nginx Proxy Manager arkasında yayınlanır: subdomain → `http://SUNUCU_IP:8083`
+> **Sunucuda:** Nginx Proxy Manager'ın `proxy-network` ağına bağlanır, host'ta
+> port açmaz. NPM'de Proxy Host → Forward `astrotas-web:80`.
+>
+> **Lokalde denemek** istersen `docker-compose.yml`'e geçici olarak
+> `ports: ["8083:80"]` ekleyip `http://localhost:8083` üzerinden aç.
 
 Durdurmak için: `docker compose down`
 

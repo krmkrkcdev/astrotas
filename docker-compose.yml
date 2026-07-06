@@ -2,6 +2,13 @@ services:
   web:
     build: .
     container_name: astrotas-web
-    ports:
-      - "8083:80"
     restart: unless-stopped
+    networks:
+      - proxy
+
+# Nginx Proxy Manager ile aynı ağ. NPM, container'a "astrotas-web:80"
+# olarak ulaşır; host'ta port publish edilmez (çakışma olmaz).
+networks:
+  proxy:
+    external: true
+    name: proxy-network
